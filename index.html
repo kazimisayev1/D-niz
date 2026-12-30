@@ -62,8 +62,8 @@ const by=n=>SUALLAR[n-1],key=s=>s.toLowerCase().replace(/[^\p{L}\d]/gu,''),low=s
 let X=get('exam',null),R=get('last',null),wrong=get('wrong',[]),hist=get('hist',[]),mem=null;
 const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const lab=(q,i)=>({t:'tərtib edilib',b:`№${q.b} fotosundan`,k:'cavab faylında'}[q.o[i]]||'');
-const orig=q=>q.o==='fffff'||q.o==='vvvvv';
-const about=q=>q.w?`Variantlar: 250 suallıq variantlı fayl, №${q.w}${q.n===18?' (oxşar sual)':''}.`:q.o==='fffff'?'Variantlar: foto.':q.o.includes('f')?'Variantlar: bir hissəsi foto, qalanı tərtib edilib.':q.b?`Variantlar: oxşar sualın (№${q.b}) fotosundan.`:'Variantlar: tərtib edilib.';
+const orig=q=>['fffff','vvvvv','bbbbb'].includes(q.o);
+const about=q=>q.w?`Variantlar: 250 suallıq variantlı fayl, №${q.w}${[18,32].includes(q.n)?' (oxşar sual)':''}.`:q.o==='fffff'?'Variantlar: foto.':q.o.includes('f')?'Variantlar: bir hissəsi foto, qalanı tərtib edilib.':q.b?`Variantlar: eyni və ya oxşar sualın (№${q.b}) fotosundan.`:'Variantlar: tərtib edilib.';
 function card(q,o){o=o||{};const ord=o.ord||[0,1,2,3,4],show=!o.hide;
  return `<article class="q"><p class="qt">${q.n}. ${E(q.s)}</p><ol class="op">${ord.map((k,i)=>show?`<li><div class="${k===q.c?'r':k===o.a?'x':''}"><b>${H[i]})</b><span>${E(q.v[k])}${k===q.c?' ✓':''}${k===o.a?' <strong>(sizin cavab)</strong>':''}</span><small>${lab(q,k)}</small></div></li>`:`<li><button data-n="${q.n}" data-k="${k}"><b>${H[i]})</b><span>${E(q.v[k])}</span></button></li>`).join('')}</ol>${show?`${o.a===null?'<p class="src"><b>Cavab verilməyib.</b></p>':''}${q.q?`<p class="note"><b>${q.z?'Münaqişəli sual.':'Qeyd.'}</b> ${E(q.q)}</p>`:''}<p class="src">Cavabın mənbəyi: ${E(q.m)}. ${about(q)}${q.e.length?` Eyni sual: №${q.e.join(', ')}.`:''}</p>`:`<p class="src">${about(q)}</p>`}</article>`}
 
