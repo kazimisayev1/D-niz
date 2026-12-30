@@ -8,10 +8,10 @@ Dəniz hüququ üzrə 243 sualın cavabları, variantları və qeydləri olan ha
 
 ## Mənbələr
 
-Sualların mətni DƏNİZ_SUAL faylındakı kimidir. Cavablar imtahan cavab faylı, fotolar, 250 suallıq test və A.A. Kovalyovun kitabı (Bakı, 2006) ilə tutuşdurulub. Mənbələrin fərqləndiyi 8 sualda kitabın cavabı seçilib, fərq qeyddə yazılıb.
+Sualların mətni DƏNİZ_SUAL faylındakı kimidir. Cavablar imtahan cavab faylı, fotolar, 250 suallıq test, 250 suallıq variantlı fayl və A.A. Kovalyovun kitabı (Bakı, 2006) ilə tutuşdurulub. Mənbələrin fərqləndiyi 10 sualda kitabın təsdiqlədiyi cavab seçilib, fərq qeyddə yazılıb.
 
 ## Variantlar
 
-Fotolarda variantı olmayan suallara məşq üçün variantlar yazılıb. Belə variantın yanında **tərtib edilib** qeydi var, onlar imtahanın orijinal variantları deyil. Sınaq zamanı qeyd sualın altında ümumi yazılır, variantların yanında nəticədə görünür.
+Fotolarda və variantlı faylda variantı olmayan suallara məşq üçün variantlar yazılıb. Belə variantın yanında **tərtib edilib** qeydi var, onlar imtahanın orijinal variantları deyil. Sınaq zamanı qeyd sualın altında ümumi yazılır, variantların yanında nəticədə görünür.
 
 Suallar `questions.js` faylındadır, sahələrin izahı faylın əvvəlindədir.

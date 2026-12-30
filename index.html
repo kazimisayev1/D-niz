@@ -30,7 +30,7 @@ nav{background:var(--ink);color:var(--bg)}nav .w{display:flex;gap:4px;flex-wrap:
 <svg viewBox="0 0 900 380" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M430 0C470 90 400 150 470 230S560 330 520 380H900V0Z" fill="var(--sea)" opacity=".55"/><path d="M610 0c20 80-50 140 20 210s60 120 30 170h240V0Z" fill="var(--sea)"/><path d="M430 0C470 90 400 150 470 230S560 330 520 380M610 0c20 80-50 140 20 210s60 120 30 170" fill="none" stroke="var(--mut)"/><path d="M790 0q-30 60 20 100t30 130 60 150V0Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><path d="M700 20V360" stroke="var(--mag)" stroke-width="3" stroke-dasharray="16 8"/><g><text x="560" y="60">24</text><text x="545" y="300">31</text><text x="655" y="120">12</text><text x="735" y="250">7</text><text x="660" y="330">9</text><text x="740" y="60">5</text></g></svg>
 <div class="w"><h1 style="max-width:9em">Dəniz Hüququ İmtahan hazırlıq</h1><p style="max-width:27em">243 sual: hər birində beş variant, düzgün cavab, mənbə və qeyd.</p><div class="row"><button class="go" id="new">50 suallıq sınağa başla</button><button id="cont" hidden>Sınağa davam et</button></div></div></header>
 <div class="w"><div class="fact" id="fact"></div>
-<h2>Variantlar haradandır</h2><p>Variantların bir hissəsi imtahan faylının fotolarındandır. Qalanları məşq üçün yazılıb və yanında <b style="color:var(--mag)">tərtib edilib</b> qeydi var. İmtahanda variantlar və hərflər fərqli ola bilər, ona görə cavabın mətnini yadda saxlayın.</p><p>Sınaq zamanı bu qeyd sualın altında ümumi şəkildə yazılır, variantların yanında isə nəticədə açılır ki, düzgün cavabı əvvəlcədən bildirməsin.</p>
+<h2>Variantlar haradandır</h2><p>Orijinal variantlar imtahan faylının fotolarından və 250 suallıq variantlı fayldan götürülüb. Qalanları məşq üçün yazılıb və yanında <b style="color:var(--mag)">tərtib edilib</b> qeydi var. İmtahanda variantlar və hərflər fərqli ola bilər, ona görə cavabın mətnini yadda saxlayın.</p><p>Sınaq zamanı bu qeyd sualın altında ümumi şəkildə yazılır, variantların yanında isə nəticədə açılır ki, düzgün cavabı əvvəlcədən bildirməsin.</p>
 <div id="hist"></div><br></div></div></section>
 
 <style>
@@ -51,7 +51,7 @@ nav{background:var(--ink);color:var(--bg)}nav .w{display:flex;gap:4px;flex-wrap:
 </style>
 <section id="v-netice"><div class="res"><div class="w" id="score"></div></div><div class="w"><div class="f"><button id="onlyx">Yalnız səhv və boş suallar</button><button class="go" id="again">Yeni sınaq</button></div><div id="rev"></div></div></section>
 
-<section id="v-suallar"><div class="w"><div class="f"><input id="find" type="search" placeholder="Söz və ya nömrə ilə axtar" aria-label="Sual axtar"><select id="kind" aria-label="Süzgəc"><option value="a">Bütün suallar</option><option value="f">Variantları tam fotodan</option><option value="t">Tərtib edilmiş variantı olan</option><option value="z">Münaqişəli (8)</option><option value="q">Qeydi olan</option><option value="x">Mənim səhvlərim</option></select><button id="hide" aria-pressed="false">Cavabları gizlət</button></div><p class="src" id="cnt" role="status"></p><div id="list"></div><button id="more">Daha 40 sual göstər</button><br><br></div></section>
+<section id="v-suallar"><div class="w"><div class="f"><input id="find" type="search" placeholder="Söz və ya nömrə ilə axtar" aria-label="Sual axtar"><select id="kind" aria-label="Süzgəc"><option value="a">Bütün suallar</option><option value="f">Orijinal variantlı</option><option value="t">Tərtib edilmiş variantı olan</option><option value="z">Münaqişəli</option><option value="q">Qeydi olan</option><option value="x">Mənim səhvlərim</option></select><button id="hide" aria-pressed="false">Cavabları gizlət</button></div><p class="src" id="cnt" role="status"></p><div id="list"></div><button id="more">Daha 40 sual göstər</button><br><br></div></section>
 </main>
 <script src="questions.js"></script>
 <script>
@@ -62,12 +62,13 @@ const by=n=>SUALLAR[n-1],key=s=>s.toLowerCase().replace(/[^\p{L}\d]/gu,''),low=s
 let X=get('exam',null),R=get('last',null),wrong=get('wrong',[]),hist=get('hist',[]),mem=null;
 const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const lab=(q,i)=>({t:'tərtib edilib',b:`№${q.b} fotosundan`,k:'cavab faylında'}[q.o[i]]||'');
-const about=q=>q.o==='fffff'?'Variantlar: foto.':q.o.includes('f')?'Variantlar: bir hissəsi foto, qalanı tərtib edilib.':q.b?`Variantlar: oxşar sualın (№${q.b}) fotosundan.`:'Variantlar: tərtib edilib.';
+const orig=q=>q.o==='fffff'||q.o==='vvvvv';
+const about=q=>q.w?`Variantlar: 250 suallıq variantlı fayl, №${q.w}${q.n===18?' (oxşar sual)':''}.`:q.o==='fffff'?'Variantlar: foto.':q.o.includes('f')?'Variantlar: bir hissəsi foto, qalanı tərtib edilib.':q.b?`Variantlar: oxşar sualın (№${q.b}) fotosundan.`:'Variantlar: tərtib edilib.';
 function card(q,o){o=o||{};const ord=o.ord||[0,1,2,3,4],show=!o.hide;
  return `<article class="q"><p class="qt">${q.n}. ${E(q.s)}</p><ol class="op">${ord.map((k,i)=>show?`<li><div class="${k===q.c?'r':k===o.a?'x':''}"><b>${H[i]})</b><span>${E(q.v[k])}${k===q.c?' ✓':''}${k===o.a?' <strong>(sizin cavab)</strong>':''}</span><small>${lab(q,k)}</small></div></li>`:`<li><button data-n="${q.n}" data-k="${k}"><b>${H[i]})</b><span>${E(q.v[k])}</span></button></li>`).join('')}</ol>${show?`${o.a===null?'<p class="src"><b>Cavab verilməyib.</b></p>':''}${q.q?`<p class="note"><b>${q.z?'Münaqişəli sual.':'Qeyd.'}</b> ${E(q.q)}</p>`:''}<p class="src">Cavabın mənbəyi: ${E(q.m)}. ${about(q)}${q.e.length?` Eyni sual: №${q.e.join(', ')}.`:''}</p>`:`<p class="src">${about(q)}</p>`}</article>`}
 
 /* sınaq */
-function start(){const seen=new Set(),it=[];for(const q of mix(SUALLAR.slice())){const s=key(q.s);if(seen.has(s))continue;seen.add(s);it.push({n:q.n,a:null,ord:q.o.includes('f')||q.b?[0,1,2,3,4]:mix([0,1,2,3,4])});if(it.length===N)break}
+function start(){const seen=new Set(),it=[];for(const q of mix(SUALLAR.slice())){const s=key(q.s);if(seen.has(s))continue;seen.add(s);it.push({n:q.n,a:null,ord:q.o.includes('f')||q.b||q.w?[0,1,2,3,4]:mix([0,1,2,3,4])});if(it.length===N)break}
  X={it,i:0,sec:0};set('exam',X);location.hash='sinaq';route()}
 const clock=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 function draw(){const t=X.it[X.i],q=by(t.n);$('pos').textContent=`Sual ${X.i+1} / ${X.it.length}`;$('time').textContent=clock(X.sec);
@@ -95,15 +96,15 @@ $('onlyx').onclick=()=>{only=!only;result()};$('again').onclick=$('new').onclick
 
 /* bütün suallar */
 let lim=40,hid=false;
-const T={a:()=>1,f:q=>q.o==='fffff',t:q=>q.o.includes('t'),z:q=>q.z,q:q=>q.q,x:q=>wrong.includes(q.n)};
+const T={a:()=>1,f:orig,t:q=>q.o.includes('t'),z:q=>q.z,q:q=>q.q,x:q=>wrong.includes(q.n)};
 function list(){const s=low($('find').value.trim()),a=SUALLAR.filter(q=>T[$('kind').value](q)&&(!s||(/^\d+$/.test(s)?q.n===+s||q.v.includes(s):low(q.s+' '+q.v.join(' ')).includes(s))));
  $('cnt').textContent=a.length?`${a.length} sual`:'Uyğun sual tapılmadı.';$('list').innerHTML=a.slice(0,lim).map(q=>card(q,{hide:hid})).join('');$('more').hidden=a.length<=lim}
 $('find').oninput=$('kind').onchange=()=>{lim=40;list()};$('more').onclick=()=>{lim+=40;list()};
 $('hide').onclick=()=>{hid=!hid;$('hide').setAttribute('aria-pressed',hid);$('hide').textContent=hid?'Cavabları göstər':'Cavabları gizlət';list()};
 $('list').onclick=e=>{const b=e.target.closest('button[data-n]');if(b)b.closest('article').outerHTML=card(by(+b.dataset.n),{a:+b.dataset.k})};
 
-function home(){const f=SUALLAR.filter(q=>q.o==='fffff').length,t=SUALLAR.filter(q=>q.o.includes('t')).length;
- $('fact').innerHTML=[[SUALLAR.length,'sual'],[f,'sualın bütün variantları fotodandır'],[t,'sualda tərtib edilmiş variant var'],[SUALLAR.filter(q=>q.z).length,'sualda mənbələr bir-birinə ziddir']].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('');
+function home(){const f=SUALLAR.filter(orig).length,t=SUALLAR.filter(q=>q.o.includes('t')).length;
+ $('fact').innerHTML=[[SUALLAR.length,'sual'],[f,'sualın bütün variantları orijinaldır'],[t,'sualda tərtib edilmiş variant var'],[SUALLAR.filter(q=>q.z).length,'sualda mənbələr bir-birinə ziddir']].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('');
  $('cont').hidden=!X;$('hist').innerHTML=hist.length?`<h2>Son sınaqlar</h2><ul class="hist">${hist.map(h=>`<li><span>${E(h.d)}</span><i style="width:${h.ok/h.of*100}%"></i><b>${h.ok}/${h.of}</b></li>`).join('')}</ul>`:''}
 function route(){let v=location.hash.slice(1);if(!['sinaq','netice','suallar'].includes(v))v='start';if(v==='netice'&&!R)v='start';if(v==='sinaq'&&!X){start();return}
  for(const k of['start','sinaq','netice','suallar'])$('v-'+k).hidden=k!==v;document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
